@@ -1,0 +1,18 @@
+{
+  "adapter.title": "FTP / FTPS",
+  "adapter.description": "زامن الملفات من خادم FTP أو FTPS.",
+  "adapter.setup": "اتصال FTP / FTPS",
+  "adapter.instructions": "أدخل عنوان مجلد FTP واختر وضع أمان الخادم. استخدم TLS الصريح أو الضمني عند توفره.",
+  "field.endpoint": "عنوان مجلد FTP",
+  "field.username": "اسم المستخدم",
+  "field.password": "كلمة المرور",
+  "field.securityMode": "أمان النقل",
+  "security.explicit": "TLS الصريح (موصى به)",
+  "security.implicit": "TLS الضمني",
+  "security.plain": "FTP غير مشفّر",
+  "field.allowPlaintext": "السماح بإرسال بيانات الاعتماد والملفات دون تشفير",
+  "field.trustedCertificateSha256": "بصمة SHA-256 لشهادة TLS (اختيارية، 64 رقمًا سداسيًا عشريًا)",
+  "field.mutationPolicy": "الوصول إلى التخزين",
+  "mutation.optimistic": "قراءة وكتابة (بتزامن تفاؤلي)",
+  "mutation.readOnly": "للقراءة فقط"
+}

@@ -1,0 +1,18 @@
+{
+  "adapter.title": "FTP / FTPS",
+  "adapter.description": "Synchronisez les fichiers d’un serveur FTP ou FTPS.",
+  "adapter.setup": "Connexion FTP / FTPS",
+  "adapter.instructions": "Saisissez l’URL du dossier FTP et choisissez le mode de sécurité du serveur. Utilisez TLS explicite ou implicite si disponible.",
+  "field.endpoint": "URL du dossier FTP",
+  "field.username": "Nom d’utilisateur",
+  "field.password": "Mot de passe",
+  "field.securityMode": "Sécurité du transport",
+  "security.explicit": "TLS explicite (recommandé)",
+  "security.implicit": "TLS implicite",
+  "security.plain": "FTP non chiffré",
+  "field.allowPlaintext": "Autoriser l’envoi d’identifiants et de fichiers sans chiffrement",
+  "field.trustedCertificateSha256": "Empreinte SHA-256 du certificat TLS (facultative, 64 chiffres hexadécimaux)",
+  "field.mutationPolicy": "Accès au stockage",
+  "mutation.optimistic": "Lecture et écriture (concurrence optimiste)",
+  "mutation.readOnly": "Lecture seule"
+}
