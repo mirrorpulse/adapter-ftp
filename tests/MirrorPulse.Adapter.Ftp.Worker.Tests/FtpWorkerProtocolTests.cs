@@ -109,6 +109,18 @@ public sealed class FtpWorkerProtocolTests
     }
 
     [TestMethod]
+    public async Task ExplicitTlsNeverFallsBackToPlainLoginWhenUpgradeIsRefused()
+    {
+        await using var left = new FtpServerFixture(FtpSecurityMode.Plain, "left");
+        await using var right = new FtpServerFixture(FtpSecurityMode.Plain, "right");
+        await using var session = await FtpWorkerSession.StartAsync(FtpSecurityMode.ExplicitTls,
+            allowPlaintext: false, left: left, right: right);
+        Assert.AreEqual("Error", session.StartupFrame!.MessageType);
+        Assert.IsTrue(left.TlsRefused || right.TlsRefused);
+        Assert.IsFalse(left.LoginAttempted || right.LoginAttempted);
+    }
+
+    [TestMethod]
     public async Task AnUntrustedTlsCertificateIsRejectedBeforePasswordAuthentication()
     {
         await using var session = await FtpWorkerSession.StartAsync(FtpSecurityMode.ExplicitTls, rejectCertificate: true);
