@@ -1,0 +1,18 @@
+{
+  "adapter.title": "FTP / FTPS",
+  "adapter.description": "同步 FTP 或 FTPS 服务器中的文件。",
+  "adapter.setup": "FTP / FTPS 连接",
+  "adapter.instructions": "输入 FTP 文件夹网址并选择服务器的安全模式。如果可用，请使用显式或隐式 TLS。",
+  "field.endpoint": "FTP 文件夹网址",
+  "field.username": "用户名",
+  "field.password": "密码",
+  "field.securityMode": "传输安全",
+  "security.explicit": "显式 TLS（推荐）",
+  "security.implicit": "隐式 TLS",
+  "security.plain": "未加密 FTP",
+  "field.allowPlaintext": "允许不加密地发送凭据和文件",
+  "field.trustedCertificateSha256": "TLS 证书 SHA-256 指纹（选填，64 位十六进制数字）",
+  "field.mutationPolicy": "存储访问",
+  "mutation.optimistic": "读取和写入（乐观并发）",
+  "mutation.readOnly": "只读"
+}

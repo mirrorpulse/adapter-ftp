@@ -1,0 +1,18 @@
+{
+  "adapter.title": "FTP / FTPS",
+  "adapter.description": "Синхронизируйте файлы с сервера FTP или FTPS.",
+  "adapter.setup": "Подключение FTP / FTPS",
+  "adapter.instructions": "Введите URL папки FTP и выберите режим защиты сервера. Используйте явный или неявный TLS, если он доступен.",
+  "field.endpoint": "URL папки FTP",
+  "field.username": "Имя пользователя",
+  "field.password": "Пароль",
+  "field.securityMode": "Защита соединения",
+  "security.explicit": "Явный TLS (рекомендуется)",
+  "security.implicit": "Неявный TLS",
+  "security.plain": "FTP без шифрования",
+  "field.allowPlaintext": "Разрешить передачу учётных данных и файлов без шифрования",
+  "field.trustedCertificateSha256": "Отпечаток SHA-256 сертификата TLS (необязательно, 64 шестнадцатеричные цифры)",
+  "field.mutationPolicy": "Доступ к хранилищу",
+  "mutation.optimistic": "Чтение и запись (оптимистический контроль)",
+  "mutation.readOnly": "Только чтение"
+}
