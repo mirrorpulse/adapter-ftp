@@ -57,6 +57,8 @@ internal sealed class FtpServerFixture : IAsyncDisposable
 
     public string Label { get; }
     public int CommandsReceived { get; private set; }
+    public bool TlsRefused { get; private set; }
+    public bool LoginAttempted { get; private set; }
     public string? ListingOverride { get; set; }
     public int Port { get; }
 
@@ -148,6 +150,7 @@ internal sealed class FtpServerFixture : IAsyncDisposable
 
             CommandsReceived++;
             string command = line.Split(' ', 2)[0].ToUpperInvariant();
+            if (command is "USER" or "PASS") LoginAttempted = true;
             string argument = line.Length > command.Length ? line[(command.Length + 1)..] : string.Empty;
             if (command is "STOR" or "RNFR" or "RNTO") MutationCommands.Add(line);
             switch (command)
@@ -155,6 +158,10 @@ internal sealed class FtpServerFixture : IAsyncDisposable
                 case "AUTH" when _mode == FtpSecurityMode.ExplicitTls && argument == "TLS":
                     await SendAsync(stream, "234 Proceed with TLS\r\n");
                     stream = await SecureAsync(stream);
+                    break;
+                case "AUTH":
+                    TlsRefused = true;
+                    await SendAsync(stream, "502 TLS unavailable\r\n");
                     break;
                 case "USER":
                     await SendAsync(stream, argument == "user-" + Label ? "331 Password required\r\n" : "530 Invalid user\r\n");
