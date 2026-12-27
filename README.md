@@ -1,8 +1,24 @@
 # MirrorPulse FTP and FTPS Adapter
 
+Optional [signed package](https://github.com/mirrorpulse/adapter-ftp/releases). Supports [MirrorPulse](https://github.com/mirrorpulse/MirrorPulse/blob/develop/README.md) on supported Windows 11 releases from 24H2, x64 and ARM64. Prefer explicit FTPS. Stop on certificate errors. Plain FTP exposes credentials and data.
+
+## Contribute a change
+
+Use PowerShell 7, Git and the exact .NET SDK in `global.json`. Allow network access for the pinned SDK and dependencies. Open pull requests against `develop` with test results and synthetic reproduction steps.
+
+```powershell
+git clone -b develop https://github.com/mirrorpulse/adapter-ftp.git C:\ftp
+Set-Location C:\ftp
+pwsh ./eng/verify.ps1
+```
+
+[Release policy](docs/repository-policy.md) · [Support](https://github.com/mirrorpulse/adapter-ftp/issues) · [Private reports](https://github.com/mirrorpulse/MirrorPulse/security/advisories/new) · [License](LICENSE)
+
+## Deployment
+
 This optional Adapter connects MirrorPulse to FTP and FTPS servers. Install
 the signed `.mpadapter` from this repository's releases in Adapter management
-or with `MirrorPulse adapter install PATH`. The Worker uses the published
+or with `mp adapter install --package .\storage.mpadapter`. The Worker uses the published
 Adapter SDK 1.0.0 and negotiates protocol v2 over a current-user Named Pipe.
 A deployment declares one root. Install the package once and create a
 separate deployment for each server or folder.
